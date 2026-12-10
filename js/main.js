@@ -10,17 +10,58 @@
   const r = (a, b) => a + rnd() * (b - a);
   const f = n => n.toFixed(1);
 
-  const lens = $('lens'), range = $('splitRange');
-  const setSplit = v => { range.value = v; lens.style.setProperty('--x', v + '%'); };
-  range.addEventListener('input', () => setSplit(range.value));
-  let dragging = false;
-  const fromPointer = e => {
-    const b = lens.getBoundingClientRect();
-    setSplit(Math.round(Math.min(96, Math.max(4, (e.clientX - b.left) / b.width * 100))));
-  };
-  lens.addEventListener('pointerdown', e => { dragging = true; lens.setPointerCapture(e.pointerId); fromPointer(e); });
-  lens.addEventListener('pointermove', e => { if (dragging || e.pointerType === 'mouse') fromPointer(e); });
-  lens.addEventListener('pointerup', () => { dragging = false; });
+  /* ---------- Comparador plástico / acero ---------- */
+  {
+    const lens = $('lens'), lblL = $('lblL'), lblR = $('lblR');
+    const clampV = v => Math.min(100, Math.max(0, v));
+    let x = 58;
+    // cada etiqueta se desvanece cuando su lado queda casi sin imagen
+    const setSplit = v => {
+      x = clampV(v);
+      lens.style.setProperty('--x', x + '%');
+      lblL.style.opacity = clampV((x - 22) / 14 * 100) / 100;
+      lblR.style.opacity = clampV((78 - x) / 14 * 100) / 100;
+      lens.setAttribute('aria-valuenow', Math.round(x));
+      lens.setAttribute('aria-valuetext', `${Math.round(x)}% plástico`);
+    };
+    setSplit(x);
+    const fromPointer = e => {
+      const b = lens.getBoundingClientRect();
+      setSplit((e.clientX - b.left) / b.width * 100);
+    };
+    let dragging = false, touched = false;
+    lens.addEventListener('pointerdown', e => { dragging = touched = true; lens.classList.add('drag'); lens.setPointerCapture(e.pointerId); fromPointer(e); });
+    lens.addEventListener('pointermove', e => { if (dragging || e.pointerType === 'mouse') { touched = true; fromPointer(e); } });
+    const stop = () => { dragging = false; lens.classList.remove('drag'); };
+    lens.addEventListener('pointerup', stop);
+    lens.addEventListener('pointercancel', stop);
+    lens.addEventListener('keydown', e => {
+      const step = e.shiftKey ? 10 : 4;
+      const map = { ArrowLeft: x - step, ArrowDown: x - step, ArrowRight: x + step, ArrowUp: x + step, Home: 0, End: 100 };
+      if (e.key in map) { e.preventDefault(); touched = true; setSplit(map[e.key]); }
+    });
+    // al aparecer, la línea hace un vaivén corto para invitar a deslizarla
+    if (!reduce) {
+      const hintIO = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        hintIO.disconnect();
+        const keys = [[0, 58], [700, 30], [1500, 80], [2200, 58]];
+        const t0 = performance.now();
+        const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+        const tick = now => {
+          if (touched) return;
+          const t = now - t0;
+          const i = keys.findIndex(k => k[0] > t);
+          if (i === -1) { setSplit(58); return; }
+          const [ta, va] = keys[i - 1], [tb, vb] = keys[i];
+          setSplit(va + (vb - va) * ease((t - ta) / (tb - ta)));
+          requestAnimationFrame(tick);
+        };
+        setTimeout(() => requestAnimationFrame(tick), 400);
+      }, { threshold: .6 });
+      hintIO.observe(lens);
+    }
+  }
 
   /* ---------- Ticker ---------- */
   {

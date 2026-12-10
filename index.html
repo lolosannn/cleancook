@@ -124,7 +124,7 @@
       </div>
     </div>
     <figure class="scope rv">
-      <div class="lens" id="lens" style="--x:58%">
+      <div class="lens" id="lens" style="--x:58%" role="slider" tabindex="0" aria-label="Comparar plástico y acero" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58% plástico">
         <img class="micro wood-m" src="assets/micro-plastico.jpg" alt="Superficie de una tabla de plástico aumentada: un corte de cuchillo con bacterias y restos adentro" draggable="false">
         <img class="micro steel-m" src="assets/micro-acero.jpg" alt="Superficie de acero inoxidable aumentada: lisa, sin grietas, con gotas de agua que no se absorben" draggable="false">
         <svg class="reticle" viewBox="0 0 400 400" aria-hidden="true">
@@ -133,14 +133,10 @@
           <path class="scale" d="M250 352H330M250 347V357M330 347V357" />
           <text x="290" y="342" text-anchor="middle">aumentada</text>
         </svg>
-        <div class="split" aria-hidden="true"><span class="knob">⟷</span></div>
-        <span class="lbl l mono">Plástico</span><span class="lbl r mono">Acero 304</span>
+        <div class="split" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+        <span class="lbl l mono" id="lblL">Plástico</span><span class="lbl r mono" id="lblR">Acero 304</span>
       </div>
-      <label class="range">
-        <span class="sr">Mover la comparación entre plástico y acero</span>
-        <input type="range" id="splitRange" min="4" max="96" value="58">
-      </label>
-      <figcaption class="mono">Arrastrá para comparar · imagen ilustrativa</figcaption>
+      <figcaption class="mono">Deslizá la línea para comparar · imagen ilustrativa</figcaption>
     </figure>
   </div>
 
