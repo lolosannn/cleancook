@@ -70,31 +70,36 @@
     $('ticker').innerHTML = run + run + run + run;
   }
 
-  /* ---------- Comparativa: tres fichas ---------- */
+  /* ---------- Comparativa ---------- */
   {
-    const rows = ['Superficie no porosa', 'No retiene olores', 'No absorbe jugos de carne cruda',
-      'No suelta astillas ni microplásticos', 'Se lava con agua caliente sin deformarse', 'Dura toda la vida'];
-    // y = sí, n = no, [m, nota] = a medias
     const mats = [
-      { name: 'Madera', img: 'assets/madera-hero.jpg', pos: '60% 40%', marks: ['n', 'n', 'n', ['m', 'suelta astillas'], ['n', 'se agrieta'], 'n'] },
-      { name: 'Plástico', img: 'assets/micro-plastico.jpg', pos: '30% 70%', marks: [['m', 'se raya y se abre'], 'n', ['m', 'se mete en las rayas'], ['n', 'suelta microplásticos'], ['m', 'se curva'], 'n'] },
-      { name: 'Acero 304', img: 'assets/micro-acero.jpg', pos: '50% 50%', win: true, marks: ['y', 'y', 'y', 'y', 'y', 'y'] },
+      { name: 'Madera', img: 'assets/madera-hero.jpg', pos: '60% 40%' },
+      { name: 'Plástico', img: 'assets/micro-plastico.jpg', pos: '30% 70%' },
+      { name: 'Acero 304', img: 'assets/micro-acero.jpg', pos: '42% 40%', win: true },
+    ];
+    // y = sí, n = no, [m, nota] = a medias; una columna por material
+    const rows = [
+      ['Superficie no porosa', 'n', ['m', 'se raya y se abre'], 'y'],
+      ['No retiene olores', 'n', 'n', 'y'],
+      ['No absorbe jugos de carne cruda', 'n', ['m', 'en las rayas'], 'y'],
+      ['No suelta astillas ni microplásticos', ['m', 'astillas'], 'n', 'y'],
+      ['Se lava con agua caliente sin deformarse', 'n', ['m', 'se curva'], 'y'],
+      ['Dura toda la vida', 'n', 'n', 'y'],
     ];
     const ICON = { y: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', n: '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>', m: '<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>' };
     const WORD = { y: 'Sí', n: 'No', m: 'A medias' };
-    $('vs').innerHTML = mats.map(m => {
-      const score = m.marks.filter(k => k === 'y').length;
-      const items = m.marks.map((k, i) => {
-        const [kind, note] = Array.isArray(k) ? k : [k, ''];
-        return `<li class="${kind}"><i aria-label="${WORD[kind]}">${ICON[kind]}</i><span>${rows[i]}${note ? `<em>${note}</em>` : ''}</span></li>`;
-      }).join('');
-      return `<article class="vs-card${m.win ? ' win' : ''}">
-        <div class="vs-img" style="background-image:url(${m.img});background-position:${m.pos}">${m.win ? '<span class="vs-badge">Clean Cook</span>' : ''}</div>
-        <div class="vs-head"><h4>${m.name}</h4><p class="score"><b>${score}</b><span>de ${rows.length}</span></p></div>
-        <div class="meter"><i style="width:${score / rows.length * 100}%"></i></div>
-        <ul>${items}</ul>
-      </article>`;
-    }).join('');
+    const cell = (k, win) => {
+      const [kind, note] = Array.isArray(k) ? k : [k, ''];
+      return `<td class="${win ? 'win' : ''}"><i class="mk ${kind}" role="img" aria-label="${WORD[kind]}">${ICON[kind]}</i>${note ? `<em>${note}</em>` : ''}</td>`;
+    };
+    const head = `<thead><tr><th><span class="sr">Característica</span></th>${mats.map(m =>
+      `<th class="${m.win ? 'win' : ''}"><span class="th-img" style="background-image:url(${m.img});background-position:${m.pos}"></span><span class="th-name">${m.name}</span></th>`).join('')}</tr></thead>`;
+    const body = `<tbody>${rows.map(([label, ...ks]) =>
+      `<tr><td>${label}</td>${ks.map((k, i) => cell(k, mats[i].win)).join('')}</tr>`).join('')}</tbody>`;
+    const totals = mats.map((m, i) => rows.filter(r => r[i + 1] === 'y').length);
+    const foot = `<tfoot><tr><td>Resultado</td>${totals.map((n, i) =>
+      `<td class="${mats[i].win ? 'win' : ''}"><b>${n}</b><span>/${rows.length}</span></td>`).join('')}</tr></tfoot>`;
+    $('cmp').innerHTML = head + body + foot;
   }
 
   /* ---------- Plano: puntos y especificaciones enlazados ---------- */

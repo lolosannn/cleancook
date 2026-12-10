@@ -167,37 +167,34 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 .lbl.l{left:16%}.lbl.r{right:16%}
 .scope figcaption{color:var(--steel2);font-size:12px}
 
-/* comparativa en fichas */
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:start}
-.vs-card{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--carbon2),#12161b);
-  box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -36px #000}
-.vs-card.win{margin-top:-14px;background:linear-gradient(180deg,#18221b,#121a15);
-  box-shadow:inset 0 0 0 2px var(--g),0 40px 90px -40px rgba(114,211,95,.55)}
-.vs-img{position:relative;height:150px;background-size:cover;filter:saturate(.9)}
-.vs-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(17,20,25,.95))}
-.vs-card:not(.win) .vs-img{filter:saturate(.75) brightness(.85)}
-.vs-card.win .vs-img{height:170px}
-.vs-card.win .vs-img::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(24,34,27,.95))}
-.vs-badge{position:absolute;top:14px;right:14px;z-index:1;background:var(--g);color:var(--g-ink);font:700 11px var(--mono);padding:6px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
-.vs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 22px;margin-top:-34px;position:relative}
-.vs-head h4{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1}
-.score{margin:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.score b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:#ec7a66}
-.score span{font:12px var(--mono);color:var(--steel2)}
-.win .score b{color:var(--g)}
-.meter{margin:14px 22px 6px;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--g);border-radius:4px;transition:width 1.2s var(--ease) .3s}
-.vs-card ul{list-style:none;margin:0;padding:8px 22px 22px}
-.vs-card li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;min-height:66px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05);font-size:15px;line-height:1.4}
-.vs-card li:first-child{border-top:0}
-.vs-card li i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%}
-.vs-card li svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.vs-card li.y i{background:var(--g);color:var(--g-ink)}
-.vs-card li.n i{background:rgba(214,84,64,.16);color:#ec7a66}
-.vs-card li.m i{background:rgba(140,151,165,.18);color:#b8c0c9}
-.vs-card li.n span,.vs-card li.m span{color:#9aa3ad}
-.vs-card li.y span{color:var(--steel)}
-.vs-card li em{display:block;font-style:normal;font-size:12px;color:#7d8792;margin-top:2px}
+/* comparativa: filas en franjas y columna de acero resaltada */
+.cmp{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
+.cmp th{padding:0 8px 10px;vertical-align:bottom;font-weight:400}
+.cmp th:first-child{width:40%}
+.th-img{display:block;width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background-size:cover;
+  box-shadow:0 0 0 2px rgba(255,255,255,.12),0 8px 20px -8px #000}
+.th-name{display:inline-block;font-family:var(--display);text-transform:uppercase;font-size:20px;letter-spacing:.02em;color:#d3d9df;line-height:1.1}
+.cmp th.win .th-img{box-shadow:0 0 0 2px var(--g),0 8px 24px -6px rgba(114,211,95,.6)}
+.cmp th.win .th-name{background:var(--g);color:var(--g-ink);padding:5px 12px;border-radius:999px}
+.cmp td{background:rgba(255,255,255,.04);padding:16px 10px;text-align:center;vertical-align:middle;transition:background .2s}
+.cmp td:first-child{border-radius:10px 0 0 10px;text-align:left;padding-left:20px;font-weight:600;color:#e3e8ee;line-height:1.35}
+.cmp td:last-child{border-radius:0 10px 10px 0}
+.cmp tbody tr:nth-child(even) td{background:rgba(255,255,255,.065)}
+.cmp tbody tr:hover td{background:rgba(255,255,255,.09)}
+.cmp td.win,.cmp tbody tr:nth-child(even) td.win{background:rgba(114,211,95,.13)}
+.cmp tbody tr:hover td.win{background:rgba(114,211,95,.2)}
+.mk{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;vertical-align:middle}
+.mk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.mk.y{background:var(--g);color:var(--g-ink);box-shadow:0 0 16px -2px rgba(114,211,95,.6)}
+.mk.n{background:rgba(214,84,64,.18);color:#f08470}
+.mk.m{background:rgba(140,151,165,.2);color:#c3cad2}
+.cmp em{display:block;font-style:normal;font-size:12px;color:#8f99a4;margin-top:5px;line-height:1.25}
+.cmp tfoot td{background:transparent;padding-top:14px;border-top:1px solid var(--line);border-radius:0!important}
+.cmp tfoot td:first-child{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--steel2)}
+.cmp tfoot b{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;color:#f08470}
+.cmp tfoot span{font:13px var(--mono);color:var(--steel2);margin-left:2px}
+.cmp tfoot td.win{background:rgba(114,211,95,.13);border-radius:0 0 10px 10px!important}
+.cmp tfoot td.win b{color:var(--g)}
 
 /* ---------- INGENIERÍA ---------- */
 .blueprint{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:24px}
@@ -287,12 +284,19 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:860px){
-  .vs-card li{min-height:0;padding:11px 0}
-  .vs{grid-template-columns:minmax(0,1fr)}.vs-card.win{order:-1;margin-top:0}
   .two,.blueprint,.guarantee,.proof,.faq-wrap{grid-template-columns:minmax(0,1fr)}
   .photo{max-width:100%}.photo img{aspect-ratio:16/11}
 }
 @media(max-width:600px){
+  .cmp th:first-child{width:38%}
+  .cmp th{padding:0 2px 8px}
+  .th-img{width:34px;height:34px;margin-bottom:8px}
+  .th-name{font-size:14px}.cmp th.win .th-name{padding:4px 8px}
+  .cmp td{padding:12px 3px}
+  .cmp td:first-child{padding-left:12px;font-size:13.5px;font-weight:500}
+  .mk{width:28px;height:28px}.mk svg{width:14px;height:14px}
+  .cmp em{font-size:10.5px}
+  .cmp tfoot b{font-size:28px}
   .final-in{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
