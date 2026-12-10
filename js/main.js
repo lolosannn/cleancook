@@ -167,31 +167,15 @@
       `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('');
   }
 
-  /* ---------- Videos de clientes ----------
-     Para sumar un video: copiarlo a assets/videos/ y agregar una línea acá.
-     Mientras la lista esté vacía, se muestra la foto. */
+  /* ---------- Clips en loop: se reproducen solo mientras están en pantalla ---------- */
   {
-    const clips = [
-      // { src: 'assets/videos/clip-1.mp4', poster: 'assets/videos/clip-1.jpg', label: 'Frutilla, naranja y banana' },
-    ];
-    if (clips.length) {
-      $('proof').classList.add('has-clips');
-      $('proof').querySelector('.photo')?.remove();
-      const box = $('clips');
-      box.hidden = false;
-      box.innerHTML = clips.map(c => `<figure class="clip">
-          <video src="${c.src}"${c.poster ? ` poster="${c.poster}"` : ''} muted loop playsinline preload="metadata"></video>
-          ${c.label ? `<figcaption>${c.label}</figcaption>` : ''}
-        </figure>`).join('');
-      // cada video se reproduce solo mientras está en pantalla
+    const vids = document.querySelectorAll('video[data-loop]');
+    if (reduce) vids.forEach(v => { v.controls = true; v.preload = 'metadata'; });
+    else {
       const vio = new IntersectionObserver(es => es.forEach(e => {
-        const v = e.target;
-        if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
-      }), { threshold: .4 });
-      box.querySelectorAll('video').forEach(v => {
-        vio.observe(v);
-        if (reduce) v.controls = true;
-      });
+        if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+      }), { threshold: .35 });
+      vids.forEach(v => vio.observe(v));
     }
   }
 
