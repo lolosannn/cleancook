@@ -138,10 +138,8 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
   box-shadow:inset 0 0 60px 20px rgba(0,0,0,.75),inset 0 0 0 2px rgba(255,255,255,.06)}
 .micro{position:absolute;inset:0;width:100%;height:100%}
 .wood-m{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.steel-m{clip-path:inset(0 0 0 var(--x));background:
-  radial-gradient(ellipse at 72% 28%,rgba(255,255,255,.6),transparent 45%),
-  var(--brush) 0 0/900px 450px,
-  linear-gradient(160deg,#d3d9e0,#8e98a4 55%,#bcc3cb);background-blend-mode:normal,soft-light,normal}
+.steel-m{clip-path:inset(0 0 0 var(--x))}
+.micro{object-fit:cover;user-select:none;-webkit-user-drag:none}
 .reticle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .reticle circle,.reticle path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1}
 .reticle .scale{stroke:rgba(255,255,255,.7)}
@@ -151,11 +149,6 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
   background:var(--g);color:var(--g-ink);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .lbl{position:absolute;top:30%;padding:5px 9px;background:rgba(10,11,13,.78);border-radius:4px;transform:translateY(-50%);backdrop-filter:blur(4px)}
 .lbl.l{left:10%}.lbl.r{right:10%}
-.drop{position:absolute;width:40px;height:46px;border-radius:50% 50% 48% 52%/58% 58% 42% 42%;
-  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.18) 22%,rgba(110,130,150,.28) 70%,rgba(255,255,255,.55) 100%);
-  box-shadow:0 8px 12px -4px rgba(0,0,0,.35);animation:slide 6s cubic-bezier(.5,0,.8,1) infinite}
-.d1{left:60%;top:-14%}.d2{left:80%;top:-14%;animation-delay:2.2s;scale:.7}.d3{left:70%;top:-14%;animation-delay:4.1s;scale:.85}
-@keyframes slide{to{top:114%}}
 .range{width:min(540px,100%)}
 .range input{width:100%;accent-color:var(--g);height:44px;cursor:pointer}
 .scope figcaption{color:var(--steel2);font-size:12px}

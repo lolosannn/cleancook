@@ -10,37 +10,6 @@
   const r = (a, b) => a + rnd() * (b - a);
   const f = n => n.toFixed(1);
 
-  /* ---------- Microscopio: fibras abiertas con bacterias ---------- */
-  {
-    let cracks = '', bact = '';
-    for (let i = 0; i < 8; i++) {
-      let x = r(10, 390), y = -10, d = `M${f(x)} ${y}`;
-      const pts = [];
-      while (y < 410) { y += r(12, 26); x += r(-9, 9); d += `L${f(x)} ${f(y)}`; pts.push([x, y]); }
-      const w = r(4, 12);
-      cracks += `<path d="${d}" stroke="#070403" stroke-width="${f(w)}"/><path d="${d}" stroke="#a07a55" stroke-width="1" opacity=".35" transform="translate(${f(w / 2 + .5)} 0)"/>`;
-      pts.forEach(([px, py], k) => {
-        if (k % 2) return;
-        for (let j = 0; j < 4; j++) {
-          const col = rnd() < .6 ? '#b4cc55' : '#e0907e';
-          bact += `<ellipse class="bac" cx="${f(px + r(-5, 5))}" cy="${f(py + r(-9, 9))}" rx="${f(r(2, 4.5))}" ry="${f(r(1.2, 2))}" fill="${col}" transform="rotate(${r(0, 180) | 0} ${f(px)} ${f(py)})" style="animation-delay:${r(0, 2).toFixed(2)}s"/>`;
-        }
-      });
-    }
-    $('microWood').innerHTML = `
-      <defs><filter id="fib" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.11 0.007" numOctaves="4" seed="5"/>
-        <feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/><feComponentTransfer><feFuncR type="table" tableValues="0.10 0.30 0.45 0.36"/><feFuncG type="table" tableValues="0.06 0.20 0.31 0.25"/><feFuncB type="table" tableValues="0.03 0.11 0.18 0.14"/><feFuncA type="discrete" tableValues="1"/></feComponentTransfer>
-      </filter></defs>
-      <rect width="400" height="400" filter="url(#fib)"/>
-      <g fill="none" stroke-linejoin="round">${cracks}</g><g>${bact}</g>`;
-    if (!reduce) {
-      const st = document.createElement('style');
-      st.textContent = '.bac{transform-box:fill-box;transform-origin:center;animation:wig 2.4s ease-in-out infinite alternate}@keyframes wig{to{translate:1.5px -1px;scale:1.15}}';
-      document.head.append(st);
-    }
-  }
-
   const lens = $('lens'), range = $('splitRange');
   const setSplit = v => { range.value = v; lens.style.setProperty('--x', v + '%'); };
   range.addEventListener('input', () => setSplit(range.value));

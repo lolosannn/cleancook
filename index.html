@@ -117,16 +117,16 @@
     <div class="rv">
       <p class="kicker mono">La autopsia</p>
       <h2 class="title">Lo que no ves, te lo estás comiendo.</h2>
-      <p class="lead">Cada corte de cuchillo abre una grieta en la madera. Ahí se meten los jugos de la carne y el pollo crudos, y se quedan aunque la laves. El acero inoxidable 304 no tiene poros: lo que cae sobre la tabla se va con el agua.</p>
+      <p class="lead">¿Creías que el plástico era la opción higiénica? Cada corte de cuchillo abre una grieta en la tabla, y ahí se meten los jugos de la carne y el pollo crudos, y se quedan aunque la laves. El acero inoxidable 304 no tiene poros: lo que cae sobre la tabla se va con el agua.</p>
       <div class="verdicts">
-        <div class="v bad"><span class="mono">Madera</span><b>Porosa y absorbente. Las marcas del cuchillo quedan abiertas.</b></div>
+        <div class="v bad"><span class="mono">Plástico y madera</span><b>Se rayan y se abren. En cada corte quedan jugos y restos.</b></div>
         <div class="v good"><span class="mono">Acero 304</span><b>Superficie cerrada. No absorbe. Se lava en segundos.</b></div>
       </div>
     </div>
     <figure class="scope rv">
-      <div class="lens" id="lens" style="--x:50%">
-        <svg class="micro wood-m" id="microWood" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-        <div class="micro steel-m" aria-hidden="true"><i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i></div>
+      <div class="lens" id="lens" style="--x:58%">
+        <img class="micro wood-m" src="assets/micro-plastico.jpg" alt="Superficie de una tabla de plástico aumentada: un corte de cuchillo con bacterias y restos adentro" draggable="false">
+        <img class="micro steel-m" src="assets/micro-acero.jpg" alt="Superficie de acero inoxidable aumentada: lisa, sin grietas, con gotas de agua que no se absorben" draggable="false">
         <svg class="reticle" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="150" /><circle cx="200" cy="200" r="60" />
           <path d="M200 20V80M200 320V380M20 200H80M320 200H380" />
@@ -134,13 +134,13 @@
           <text x="290" y="342" text-anchor="middle">aumentada</text>
         </svg>
         <div class="split" aria-hidden="true"><span class="knob">⟷</span></div>
-        <span class="lbl l mono">Madera</span><span class="lbl r mono">Acero 304</span>
+        <span class="lbl l mono">Plástico</span><span class="lbl r mono">Acero 304</span>
       </div>
       <label class="range">
-        <span class="sr">Mover la comparación entre madera y acero</span>
-        <input type="range" id="splitRange" min="4" max="96" value="50">
+        <span class="sr">Mover la comparación entre plástico y acero</span>
+        <input type="range" id="splitRange" min="4" max="96" value="58">
       </label>
-      <figcaption class="mono">Arrastrá para comparar · ilustración de la superficie</figcaption>
+      <figcaption class="mono">Arrastrá para comparar · imagen ilustrativa</figcaption>
     </figure>
   </div>
 
