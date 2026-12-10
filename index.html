@@ -26,8 +26,8 @@
     <span>Clean Cook</span>
   </a>
   <nav class="links" aria-label="Secciones">
-    <a href="#autopsia">La autopsia</a>
     <a href="#ingenieria">El producto</a>
+    <a href="#autopsia">La autopsia</a>
     <a href="#preguntas">Preguntas</a>
     <a class="btn btn-sm" href="#comprar">Comprar</a>
   </nav>
@@ -71,7 +71,46 @@
 
 <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
 
-<!-- 2 · LA AUTOPSIA -->
+<!-- 2 · EL PRODUCTO -->
+<section class="band blue" id="ingenieria">
+  <div class="wrap rv">
+    <p class="kicker mono">El producto</p>
+    <h2 class="title">Una sola pieza de acero. Nada que se despegue, nada que se pudra.</h2>
+  </div>
+  <div class="wrap blueprint">
+    <figure class="bp-fig rv" id="bp">
+      <svg viewBox="0 0 580 420" role="img" aria-label="Tabla Clean Cook de 425 por 330 milímetros vista desde arriba">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8C97A5"/></marker>
+          <filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".7"/></filter>
+        </defs>
+        <image href="assets/tabla-corte.png" x="70" y="40" width="425" height="307" preserveAspectRatio="none" filter="url(#sh)"/>
+        <g class="dims" stroke="#8C97A5" stroke-width="1" fill="none">
+          <path d="M70 362V380M495 362V380M512 40H530M512 347H530"/>
+          <path class="dl" pathLength="1" d="M74 372H491" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <path class="dl" pathLength="1" d="M522 44V343" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        </g>
+        <g class="dim">
+          <text x="282" y="400" text-anchor="middle">425 mm</text>
+          <text x="546" y="193" text-anchor="middle" transform="rotate(90 546 193)">330 mm</text>
+        </g>
+        <g id="pins"></g>
+      </svg>
+    </figure>
+    <ul class="specs" id="specs"></ul>
+  </div>
+
+  <div class="wrap proof rv">
+    <div class="photo"><img src="assets/tabla-en-uso.jpg" alt="Tabla Clean Cook recién enjuagada, con gotas de agua, junto a un cuchillo de chef" loading="lazy"></div>
+    <div>
+      <h3 class="sub">Probala con lo que más mancha</h3>
+      <p>Remolacha, carne con sangre, ajo, pescado. Un chorro de agua, una pasada de esponja y queda como nueva: sin manchas y sin olor.</p>
+      <a class="link" href="https://www.instagram.com/cleancook_ok/" rel="noopener">Mirá los videos de clientes en Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · LA AUTOPSIA -->
 <section class="band dark" id="autopsia">
   <div class="wrap two">
     <div class="rv">
@@ -110,45 +149,6 @@
       <thead><tr><th><span class="sr">Característica</span></th><th>Madera</th><th>Plástico</th><th class="win">Acero 304<small>Clean Cook</small></th></tr></thead>
       <tbody id="cmpBody"></tbody>
     </table>
-  </div>
-</section>
-
-<!-- 3 · INGENIERÍA -->
-<section class="band blue" id="ingenieria">
-  <div class="wrap rv">
-    <p class="kicker mono">El producto</p>
-    <h2 class="title">Una sola pieza de acero. Nada que se despegue, nada que se pudra.</h2>
-  </div>
-  <div class="wrap blueprint">
-    <figure class="bp-fig rv" id="bp">
-      <svg viewBox="0 0 580 420" role="img" aria-label="Tabla Clean Cook de 425 por 330 milímetros vista desde arriba">
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8C97A5"/></marker>
-          <filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".7"/></filter>
-        </defs>
-        <image href="assets/tabla-corte.png" x="70" y="40" width="425" height="307" preserveAspectRatio="none" filter="url(#sh)"/>
-        <g class="dims" stroke="#8C97A5" stroke-width="1" fill="none">
-          <path d="M70 362V380M495 362V380M512 40H530M512 347H530"/>
-          <path class="dl" pathLength="1" d="M74 372H491" marker-start="url(#ar)" marker-end="url(#ar)"/>
-          <path class="dl" pathLength="1" d="M522 44V343" marker-start="url(#ar)" marker-end="url(#ar)"/>
-        </g>
-        <g class="dim">
-          <text x="282" y="400" text-anchor="middle">425 mm</text>
-          <text x="546" y="193" text-anchor="middle" transform="rotate(90 546 193)">330 mm</text>
-        </g>
-        <g id="pins"></g>
-      </svg>
-    </figure>
-    <ul class="specs" id="specs"></ul>
-  </div>
-
-  <div class="wrap proof rv">
-    <div class="photo"><img src="assets/tabla-en-uso.jpg" alt="Tabla Clean Cook recién enjuagada, con gotas de agua, junto a un cuchillo de chef" loading="lazy"></div>
-    <div>
-      <h3 class="sub">Probala con lo que más mancha</h3>
-      <p>Remolacha, carne con sangre, ajo, pescado. Un chorro de agua, una pasada de esponja y queda como nueva: sin manchas y sin olor.</p>
-      <a class="link" href="https://www.instagram.com/cleancook_ok/" rel="noopener">Mirá los videos de clientes en Instagram →</a>
-    </div>
   </div>
 </section>
 

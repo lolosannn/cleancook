@@ -283,3 +283,4 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+#comprar{border-top:1px solid var(--line)}
