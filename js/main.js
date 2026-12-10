@@ -70,20 +70,31 @@
     $('ticker').innerHTML = run + run + run + run;
   }
 
-  /* ---------- Comparativa ---------- */
+  /* ---------- Comparativa: tres fichas ---------- */
   {
-    const Y = '<span class="yes" aria-label="Sí">✓</span>', N = '<span class="no" aria-label="No">✕</span>';
-    const M = t => `<span class="mid" aria-label="A medias">~</span><em>${t}</em>`;
-    const rows = [
-      ['Superficie no porosa', N, M('se raya y se abre'), Y],
-      ['No retiene olores', N, N, Y],
-      ['No absorbe jugos de carne cruda', N, M('en las rayas'), Y],
-      ['No suelta astillas ni microplásticos', M('astillas'), N, Y],
-      ['Se lava con agua caliente sin deformarse', N, M('se curva'), Y],
-      ['Dura toda la vida', N, N, Y],
+    const rows = ['Superficie no porosa', 'No retiene olores', 'No absorbe jugos de carne cruda',
+      'No suelta astillas ni microplásticos', 'Se lava con agua caliente sin deformarse', 'Dura toda la vida'];
+    // y = sí, n = no, [m, nota] = a medias
+    const mats = [
+      { name: 'Madera', img: 'assets/madera-hero.jpg', pos: '60% 40%', marks: ['n', 'n', 'n', ['m', 'suelta astillas'], ['n', 'se agrieta'], 'n'] },
+      { name: 'Plástico', img: 'assets/micro-plastico.jpg', pos: '30% 70%', marks: [['m', 'se raya y se abre'], 'n', ['m', 'se mete en las rayas'], ['n', 'suelta microplásticos'], ['m', 'se curva'], 'n'] },
+      { name: 'Acero 304', img: 'assets/micro-acero.jpg', pos: '50% 50%', win: true, marks: ['y', 'y', 'y', 'y', 'y', 'y'] },
     ];
-    $('cmpBody').innerHTML = rows.map(([t, a, b, c]) =>
-      `<tr><td>${t}</td><td>${a}</td><td>${b}</td><td class="win">${c}</td></tr>`).join('');
+    const ICON = { y: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', n: '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>', m: '<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>' };
+    const WORD = { y: 'Sí', n: 'No', m: 'A medias' };
+    $('vs').innerHTML = mats.map(m => {
+      const score = m.marks.filter(k => k === 'y').length;
+      const items = m.marks.map((k, i) => {
+        const [kind, note] = Array.isArray(k) ? k : [k, ''];
+        return `<li class="${kind}"><i aria-label="${WORD[kind]}">${ICON[kind]}</i><span>${rows[i]}${note ? `<em>${note}</em>` : ''}</span></li>`;
+      }).join('');
+      return `<article class="vs-card${m.win ? ' win' : ''}">
+        <div class="vs-img" style="background-image:url(${m.img});background-position:${m.pos}">${m.win ? '<span class="vs-badge">Clean Cook</span>' : ''}</div>
+        <div class="vs-head"><h4>${m.name}</h4><p class="score"><b>${score}</b><span>de ${rows.length}</span></p></div>
+        <div class="meter"><i style="width:${score / rows.length * 100}%"></i></div>
+        <ul>${items}</ul>
+      </article>`;
+    }).join('');
   }
 
   /* ---------- Plano: puntos y especificaciones enlazados ---------- */
