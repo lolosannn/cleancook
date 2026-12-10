@@ -124,24 +124,13 @@
 
   /* ---------- Modelos ---------- */
   {
-    const xlBoard = `<svg viewBox="0 0 400 300" role="img" aria-label="Tabla XL"><defs>
-        <linearGradient id="xg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".45" stop-color="#aeb6bf"/><stop offset=".7" stop-color="#e2e6eb"/><stop offset="1" stop-color="#8f99a5"/></linearGradient>
-        <radialGradient id="xbg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#2a2f36"/><stop offset="1" stop-color="#121418"/></radialGradient></defs>
-      <rect width="400" height="300" fill="url(#xbg)"/>
-      <g transform="translate(200 150) rotate(-8) skewX(10)">
-        <rect x="-150" y="-92" width="300" height="190" rx="12" fill="#000" opacity=".5" transform="translate(10 16)"/>
-        <rect x="-150" y="-92" width="300" height="190" rx="12" fill="url(#xg)"/>
-        <rect x="-150" y="-92" width="300" height="190" rx="12" fill="none" stroke="#fff" stroke-opacity=".7"/>
-        <rect x="108" y="-64" width="14" height="70" rx="7" fill="#0d0f12"/>
-        <path d="M-138 -92L-40 -92L-110 98L-138 98Z" fill="#fff" opacity=".12"/>
-      </g></svg>`;
     const models = [
       { name: 'Clásica', size: '33 × 42,5 cm', ph: '<img src="assets/tabla-33x42.jpg" alt="Tabla clásica Clean Cook con manija calada">',
-        text: 'Con manija calada para colgarla. La medida para todos los días.', price: '$28.000', old: '$35.000', badge: 'Lanzamiento', featured: true },
-      { name: 'XL', size: '50 × 37,5 cm', ph: xlBoard,
-        text: 'Para asados, pastas y cortes grandes. Más superficie, mismo acero.' },
-      { name: 'Que no se mueve', size: 'Con pestaña de apoyo', ph: '<img src="assets/tabla-borde.jpg" alt="Tabla Clean Cook calzada en el borde de la mesada">',
-        text: 'Se calza en el borde de la mesada y no se desliza mientras cortás.' },
+        text: 'Plana, con manija calada para colgarla. La medida para todos los días.', price: '$28.000', old: '$35.000', badge: 'Lanzamiento', featured: true },
+      { name: 'XL con pestaña', size: '50 × 37,5 cm', ph: '<img src="assets/tabla-xl-pestana.jpg" alt="Tabla XL Clean Cook con la pestaña calzada en el borde de la mesada">',
+        text: 'Grande y multiuso. La pestaña se calza en el borde de la mesada: no se mueve mientras cortás.' },
+      { name: 'Por alimento', size: 'Con ícono grabado', ph: '<img src="assets/tabla-por-alimento.jpg" alt="Tabla Clean Cook con los íconos de pan y verduras grabados">',
+        text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.' },
     ];
     $('models').innerHTML = models.map(m => {
       const price = m.price ? `<b>${m.price}</b>${m.old ? `<s>${m.old}</s>` : ''}` : '<span>Precio por WhatsApp</span>';
