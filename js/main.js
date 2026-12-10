@@ -74,7 +74,7 @@
   {
     const mats = [
       { name: 'Madera', img: 'assets/madera-hero.jpg', pos: '60% 40%' },
-      { name: 'Plástico', img: 'assets/micro-plastico.jpg', pos: '30% 70%' },
+      { name: 'Plástico', img: 'assets/tabla-plastico.jpg', pos: '50% 50%' },
       { name: 'Acero 304', img: 'assets/micro-acero.jpg', pos: '42% 40%', win: true },
     ];
     // y = sí, n = no, [m, nota] = a medias; una columna por material
