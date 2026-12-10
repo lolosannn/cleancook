@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Cook · Tablas de acero inoxidable</title>
+<meta name="claude:search" content="Landing page de Clean Cook, tablas de picar de acero inoxidable 304. Al hacer scroll, una tabla de acero barre una tabla de madera rayada y manchada; sigue una comparación al microscopio, un plano técnico del producto, los modelos con precio y un sello de garantía. Estética industrial oscura con acero cepillado y acento verde.">
+<meta name="description" content="Tablas de picar de acero inoxidable 304. No porosas, no absorben olores ni jugos. Fabricantes en Argentina.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Clean Cook, inicio">
+    <img src="assets/logo.png" alt="" width="40" height="40">
+    <span>Clean Cook</span>
+  </a>
+  <nav class="links" aria-label="Secciones">
+    <a href="#autopsia">La autopsia</a>
+    <a href="#ingenieria">El producto</a>
+    <a class="btn btn-sm" href="#comprar">Comprar</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1 · HERO: la guillotina -->
+<section class="hero" id="hero" aria-label="Madera contra acero">
+  <div class="stage">
+    <div class="wood" aria-hidden="true">
+      <svg id="woodSvg" preserveAspectRatio="xMidYMid slice"></svg>
+    </div>
+    <div class="wood-copy">
+      <p class="tag mono">Macro · tabla de madera con 2 años de uso</p>
+      <h1>Tu tabla de madera es una esponja de bacterias.</h1>
+      <p class="hint mono">Deslizá para limpiar <span aria-hidden="true">↓</span></p>
+    </div>
+
+    <div class="clean" id="clean">
+      <img class="engrave" src="assets/logo.png" alt="" aria-hidden="true">
+      <div class="clean-copy">
+        <p class="tag mono">Acero inoxidable AISI 304 · grado alimenticio</p>
+        <h2>Cero poros.<br>Cero absorción.<br>Puro acero.</h2>
+        <div class="cta-row">
+          <a class="btn" href="#comprar">Quiero mi tabla Clean Cook</a>
+          <span class="note">Lanzamiento <s>$35.000</s> <b>$28.000</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blade" id="blade" aria-hidden="true">
+      <div class="debris"></div>
+      <div class="plate"><span class="slot"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · LA AUTOPSIA -->
+<section class="band dark" id="autopsia">
+  <div class="wrap two">
+    <div>
+      <h2 class="title">Lo que no ves, te lo estás comiendo.</h2>
+      <p class="lead">Cada corte de cuchillo abre una grieta en la madera. Ahí se meten los jugos de la carne y el pollo crudos y se quedan, aunque la laves. El acero inoxidable 304 no tiene poros: lo que cae sobre la tabla se va con el agua.</p>
+      <div class="verdicts">
+        <div class="v bad"><span class="mono">Madera · 100x</span><b>Porosa. Absorbente. Las marcas quedan abiertas.</b></div>
+        <div class="v good"><span class="mono">Acero 304 · 100x</span><b>Superficie cerrada. No absorbe. Se lava en segundos.</b></div>
+      </div>
+    </div>
+    <figure class="scope">
+      <div class="lens" id="lens" style="--x:50%">
+        <svg class="micro wood-m" id="microWood" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <div class="micro steel-m" aria-hidden="true"><i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i></div>
+        <div class="split" aria-hidden="true"></div>
+        <span class="lbl l mono">Madera</span><span class="lbl r mono">Acero 304</span>
+      </div>
+      <label class="range">
+        <span class="sr">Mover la comparación entre madera y acero</span>
+        <input type="range" id="splitRange" min="5" max="95" value="50">
+      </label>
+      <figcaption class="mono">Ilustración de la superficie, vista aumentada</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <h3 class="sub">Madera, plástico o acero</h3>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><th></th><th>Madera</th><th>Plástico</th><th class="win">Acero 304<br><small>Clean Cook</small></th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · INGENIERÍA -->
+<section class="band steel-band" id="ingenieria">
+  <div class="wrap">
+    <h2 class="title">Una sola pieza de acero. Nada que se despegue, nada que se pudra.</h2>
+  </div>
+  <div class="wrap blueprint">
+    <figure class="bp-fig">
+      <svg viewBox="0 0 560 440" role="img" aria-label="Plano de la tabla clásica de 425 por 330 milímetros">
+        <defs>
+          <linearGradient id="bs" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#eef2f6"/><stop offset=".45" stop-color="#b9c1ca"/><stop offset=".7" stop-color="#e4e8ed"/><stop offset="1" stop-color="#9aa4af"/>
+          </linearGradient>
+          <pattern id="brush" width="560" height="3" patternUnits="userSpaceOnUse"><rect width="560" height="1" fill="#fff" opacity=".18"/></pattern>
+          <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8C97A5"/></marker>
+        </defs>
+        <rect x="70" y="40" width="425" height="330" rx="16" fill="#0A0B0D" opacity=".35" transform="translate(10 12)"/>
+        <rect x="70" y="40" width="425" height="330" rx="16" fill="url(#bs)"/>
+        <rect x="70" y="40" width="425" height="330" rx="16" fill="url(#brush)"/>
+        <rect x="70" y="40" width="425" height="330" rx="16" fill="none" stroke="#fff" stroke-opacity=".7"/>
+        <rect x="440" y="90" width="22" height="110" rx="11" fill="#14171b"/>
+        <image href="assets/logo.png" x="410" y="290" width="58" height="58" opacity=".28" style="filter:grayscale(1) contrast(1.6)"/>
+        <g stroke="#8C97A5" stroke-width="1" fill="none">
+          <path d="M70 395V410M495 395V410M520 40H535M520 370H535" />
+          <path d="M74 402H491" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <path d="M528 44V366" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        </g>
+        <g class="dim">
+          <text x="282" y="428" text-anchor="middle">425 mm</text>
+          <text x="545" y="210" text-anchor="middle" transform="rotate(90 545 210)">330 mm</text>
+        </g>
+        <g class="pin"><circle cx="451" cy="145" r="7"/><circle cx="439" cy="319" r="7"/><circle cx="86" cy="56" r="7"/><circle cx="250" cy="200" r="7"/></g>
+        <g class="pin-n"><text x="451" y="149">B</text><text x="439" y="323">C</text><text x="86" y="60">D</text><text x="250" y="204">A</text></g>
+      </svg>
+    </figure>
+    <ul class="specs">
+      <li><b class="k">A</b><div><h4>Acero inoxidable AISI 304</h4><p>El mismo acero de las mesadas de cocina profesional. Grado alimenticio, no se oxida.</p></div></li>
+      <li><b class="k">B</b><div><h4>Manija calada</h4><p>Para levantarla con una mano y colgarla en la pared.</p></div></li>
+      <li><b class="k">C</b><div><h4>Logo grabado a láser</h4><p>No es una etiqueta ni una pintura: está marcado en el acero.</p></div></li>
+      <li><b class="k">D</b><div><h4>Corte láser de fibra</h4><p>Bordes prolijos y esquinas redondeadas, sin cantos filosos.</p></div></li>
+    </ul>
+  </div>
+  <div class="wrap proof">
+    <img src="assets/tabla-cocina.jpg" alt="Tabla Clean Cook sobre la mesada con morrones y cebolla" loading="lazy">
+    <div>
+      <h3 class="sub">Probala con lo que más mancha</h3>
+      <p>Remolacha, carne con sangre, ajo, pescado. Un chorro de agua, una pasada de esponja y queda como nueva: sin manchas y sin olor.</p>
+      <a class="link" href="https://www.instagram.com/cleancook_ok/" rel="noopener">Mirá los videos de clientes en Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · GARANTÍA + COMPRA -->
+<section class="band dark" id="comprar">
+  <div class="wrap two guarantee">
+    <div class="seal" aria-hidden="true">
+      <img src="assets/logo.png" alt="">
+      <svg class="ring" viewBox="0 0 300 300"><defs><path id="circ" d="M150 150m-124 0a124 124 0 1 1 248 0a124 124 0 1 1-248 0"/></defs>
+        <circle cx="150" cy="150" r="138" fill="none" stroke="#14171b" stroke-opacity=".3" stroke-dasharray="3 5"/>
+        <text><textPath href="#circ" textLength="770">GARANTÍA DE POR VIDA · CLEAN COOK · GARANTÍA DE POR VIDA · CLEAN COOK ·</textPath></text></svg>
+    </div>
+    <div>
+      <h2 class="title">La última tabla que vas a comprar.</h2>
+      <p class="lead">Si se rompe, se dobla o se agrieta, te mandamos otra. La madera se reemplaza cada pocos años; el acero queda.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3 class="sub">Elegí tu tabla</h3>
+    <div class="models" id="models"></div>
+    <p class="fine">Pedidos y envíos se coordinan por WhatsApp al 11 6995-4180.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/logo.png" alt="Clean Cook" width="72" height="72">
+    <p>Fabricantes de productos de acero inoxidable.<br>Cocina, innovación y cero contaminación.</p>
+    <p class="mono">
+      <a href="https://www.instagram.com/cleancook_ok/" rel="noopener">Instagram @cleancook_ok</a><br>
+      <a href="https://wa.me/5491169954180" rel="noopener">WhatsApp 11 6995-4180</a>
+    </p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
