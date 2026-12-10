@@ -10,64 +10,6 @@
   const r = (a, b) => a + rnd() * (b - a);
   const f = n => n.toFixed(1);
 
-  /* ---------- Madera degradada (hero) ---------- */
-  {
-    const W = 1600, H = 1000, svg = $('woodSvg');
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-
-    // marcas de cuchillo: más densas en la zona central, donde se corta siempre
-    let cuts = '';
-    for (let i = 0; i < 520; i++) {
-      const cx = W * .55 + (rnd() + rnd() + rnd() - 1.5) * W * .55;
-      const cy = H * .45 + (rnd() + rnd() - 1) * H * .7;
-      const len = r(40, 300), base = rnd() < .55 ? r(18, 55) : r(125, 170);
-      const a = base * Math.PI / 180, bend = r(-14, 14);
-      const x1 = cx - Math.cos(a) * len / 2, y1 = cy - Math.sin(a) * len / 2;
-      const x2 = cx + Math.cos(a) * len / 2, y2 = cy + Math.sin(a) * len / 2;
-      const d = `M${f(x1)} ${f(y1)}Q${f(cx + bend)} ${f(cy - bend)} ${f(x2)} ${f(y2)}`;
-      const w = r(.5, 2.4);
-      cuts += `<path d="${d}" stroke="#0b0705" stroke-width="${f(w)}" opacity="${r(.4, .9).toFixed(2)}"/>`
-            + `<path d="${d}" stroke="#b08a63" stroke-width=".6" opacity="${r(.12, .32).toFixed(2)}" transform="translate(1.2 1.4)"/>`;
-    }
-    // manchas: agua, jugo de carne, moho
-    let stains = '';
-    const tones = [['#0d0805', .55], ['#3b120c', .45], ['#46432a', .5], ['#0d0805', .5], ['#2a1a10', .6]];
-    for (let i = 0; i < 26; i++) {
-      const [c, o] = tones[i % tones.length];
-      stains += `<ellipse cx="${r(0, W) | 0}" cy="${r(0, H) | 0}" rx="${r(20, 120) | 0}" ry="${r(14, 70) | 0}" fill="${c}" opacity="${o}"/>`;
-    }
-    // esporas en racimos
-    let spores = '';
-    for (let c = 0; c < 12; c++) {
-      const cx = r(0, W), cy = r(0, H);
-      for (let i = 0; i < 34; i++) {
-        spores += `<circle cx="${f(cx + (rnd() - .5) * 90)}" cy="${f(cy + (rnd() - .5) * 60)}" r="${f(r(.8, 3.2))}" fill="${rnd() < .5 ? '#7d7a42' : '#1d170f'}" opacity="${r(.5, .9).toFixed(2)}"/>`;
-      }
-    }
-    svg.innerHTML = `
-      <defs>
-        <filter id="grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.045" numOctaves="5" seed="3" result="t"/>
-          <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="8" result="w"/>
-          <feDisplacementMap in="t" in2="w" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feColorMatrix in="d" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="gr"/>
-          <feComponentTransfer in="gr"><feFuncR type="table" tableValues="0.06 0.16 0.27 0.20 0.33"/><feFuncG type="table" tableValues="0.04 0.11 0.18 0.13 0.22"/><feFuncB type="table" tableValues="0.025 0.06 0.10 0.08 0.13"/><feFuncA type="discrete" tableValues="1"/></feComponentTransfer>
-        </filter>
-        <filter id="stain" x="-50%" y="-50%" width="200%" height="200%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="2"/>
-          <feDisplacementMap in="SourceGraphic" scale="60" xChannelSelector="R" yChannelSelector="G"/>
-          <feGaussianBlur stdDeviation="6"/>
-        </filter>
-        <filter id="fuzz"><feGaussianBlur stdDeviation=".35"/></filter>
-        <radialGradient id="wet" cx=".62" cy=".38" r=".5"><stop offset="0" stop-color="#fff2dc" stop-opacity=".12"/><stop offset="1" stop-color="#fff2dc" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="${W}" height="${H}" filter="url(#grain)"/>
-      <g filter="url(#stain)">${stains}</g>
-      <g fill="none" stroke-linecap="round" filter="url(#fuzz)">${cuts}</g>
-      <g>${spores}</g>
-      <rect width="${W}" height="${H}" fill="url(#wet)"/>`;
-  }
-
   /* ---------- Microscopio: fibras abiertas con bacterias ---------- */
   {
     let cracks = '', bact = '';
@@ -225,7 +167,7 @@
       const p = clamp(-b.top / (b.height - vh));
       const s = clamp((p - .04) / .64);
       const half = Math.tan(3 * Math.PI / 180) * blade.offsetWidth / 2;
-      const edge = s * (vh + blade.offsetHeight + half + 40);
+      const edge = -half - 6 + s * (vh + blade.offsetHeight + 2 * half + 46);
       stage.style.setProperty('--p', p);
       blade.style.setProperty('--edge-px', edge + 'px');
       blade.style.setProperty('--debris', Math.min(1, s * 8, (1 - s) * 8));
@@ -236,7 +178,7 @@
       sheens.forEach(el => el.style.setProperty('--sx', sx));
       const past = b.bottom < 80;
       nav.classList.toggle('solid', past);
-      nav.classList.toggle('on-steel', !past && edge > 90);
+      nav.classList.toggle('on-steel', !past && edge > 90 + half);
       waF.classList.toggle('show', p > .85 || past);
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };

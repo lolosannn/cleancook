@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/madera-hero.jpg" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/madera-hero-movil.jpg" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/tabla-corte.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -35,7 +38,7 @@
 <!-- 1 · HERO: la guillotina -->
 <section class="hero" id="hero" aria-label="Madera contra acero">
   <div class="stage">
-    <div class="wood" aria-hidden="true"><svg id="woodSvg" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="wood" aria-hidden="true"><div class="wood-img"></div></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="wood-copy">
       <p class="tag mono"><i class="dot bad"></i>Muestra: tabla de madera de uso diario</p>
@@ -61,7 +64,7 @@
 
     <div class="blade" id="blade" aria-hidden="true">
       <div class="debris"></div>
-      <img class="plate-img" src="assets/tabla-corte.png" alt="" width="984" height="712">
+      <img class="plate-img" src="assets/tabla-corte.png" alt="" width="802" height="579">
     </div>
   </div>
 </section>
@@ -155,7 +158,7 @@
   </div>
 
   <div class="wrap proof rv">
-    <div class="photo"><img src="assets/tabla-cocina.jpg" alt="Tabla Clean Cook sobre la mesada con morrones y cebolla" loading="lazy"></div>
+    <div class="photo"><img src="assets/tabla-en-uso.jpg" alt="Tabla Clean Cook recién enjuagada, con gotas de agua, junto a un cuchillo de chef" loading="lazy"></div>
     <div>
       <h3 class="sub">Probala con lo que más mancha</h3>
       <p>Remolacha, carne con sangre, ajo, pescado. Un chorro de agua, una pasada de esponja y queda como nueva: sin manchas y sin olor.</p>
