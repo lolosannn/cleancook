@@ -1,4 +1,13 @@
 {
+  /* ===== PRECIOS: cambiarlos acá y se actualizan en toda la web =====
+     - Dejar "antes" vacío ('') cuando termine el lanzamiento: desaparece el precio tachado.
+     - Dejar "ahora" vacío ('') para mostrar "Precio por WhatsApp". */
+  const PRECIOS = {
+    clasica:     { ahora: '$28.000', antes: '$35.000' },
+    xl:          { ahora: '', antes: '' },
+    porAlimento: { ahora: '', antes: '' },
+  };
+
   const WA_NUM = '5491169954180';
   const wa = text => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(text)}`;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -126,14 +135,15 @@
   {
     const models = [
       { name: 'Clásica', size: '33 × 42,5 cm', ph: '<img src="assets/tabla-33x42.jpg" alt="Tabla clásica Clean Cook con manija calada">',
-        text: 'Plana, con manija calada para colgarla. La medida para todos los días.', price: '$28.000', old: '$35.000', badge: 'Lanzamiento', featured: true },
+        text: 'Plana, con manija calada para colgarla. La medida para todos los días.', p: PRECIOS.clasica, featured: true },
       { name: 'XL con pestaña', size: '50 × 37,5 cm', ph: '<img src="assets/tabla-xl-pestana.jpg" alt="Tabla XL Clean Cook con la pestaña calzada en el borde de la mesada">',
-        text: 'Grande y multiuso. La pestaña se calza en el borde de la mesada: no se mueve mientras cortás.' },
+        text: 'Grande y multiuso. La pestaña se calza en el borde de la mesada: no se mueve mientras cortás.', p: PRECIOS.xl },
       { name: 'Por alimento', size: 'Con ícono grabado', ph: '<img src="assets/tabla-por-alimento.jpg" alt="Tabla Clean Cook con los íconos de pan y verduras grabados">',
-        text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.' },
+        text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.', p: PRECIOS.porAlimento },
     ];
     $('models').innerHTML = models.map(m => {
-      const price = m.price ? `<b>${m.price}</b>${m.old ? `<s>${m.old}</s>` : ''}` : '<span>Precio por WhatsApp</span>';
+      const price = m.p.ahora ? `<b>${m.p.ahora}</b>${m.p.antes ? `<s>${m.p.antes}</s>` : ''}` : '<span>Precio por WhatsApp</span>';
+      if (m.p.antes) m.badge = 'Lanzamiento';
       return `<article class="card rv${m.featured ? ' featured' : ''}">
         <div class="ph">${m.ph}${m.badge ? `<span class="badge">${m.badge}</span>` : ''}</div>
         <div class="bd"><h4>${m.name}</h4><span class="size">${m.size}</span><p>${m.text}</p>
@@ -141,6 +151,11 @@
           <a class="btn${m.featured ? '' : ' btn-ghost'}" href="${wa(`¡Hola Clean Cook! Quiero la tabla ${m.name} (${m.size}).`)}" rel="noopener">Pedir por WhatsApp</a>
         </div></article>`;
     }).join('');
+
+    // precio del hero, tomado de la Clásica
+    const c = PRECIOS.clasica, hp = $('heroPrice');
+    if (!c.ahora) hp.remove();
+    else hp.innerHTML = c.antes ? `Precio de lanzamiento <s>${c.antes}</s> <b>${c.ahora}</b>` : `Desde <b>${c.ahora}</b>`;
   }
 
   /* ---------- Preguntas ---------- */
