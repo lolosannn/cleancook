@@ -79,10 +79,9 @@
   /* ---------- Plano: puntos y especificaciones enlazados ---------- */
   {
     const specs = [
-      ['A', 250, 200, 'Acero inoxidable AISI 304', 'El mismo acero de las mesadas de cocina profesional. Grado alimenticio, no se oxida.'],
-      ['B', 451, 160, 'Manija calada', 'Para levantarla con una mano y colgarla en la pared.'],
-      ['C', 438, 318, 'Logo grabado a láser', 'No es una etiqueta ni una pintura: está marcado en el acero.'],
-      ['D', 88, 58, 'Corte láser de fibra', 'Bordes prolijos y esquinas redondeadas, sin cantos filosos.'],
+      ['A', 300, 190, 'Acero inoxidable AISI 304', 'El mismo acero de las mesadas de cocina profesional. Grado alimenticio, no se oxida.'],
+      ['B', 100, 187, 'Manija calada', 'Para levantarla con una mano y colgarla en la pared.'],
+      ['C', 480, 54, 'Corte láser de fibra', 'Bordes prolijos y esquinas redondeadas, sin cantos filosos.'],
     ];
     $('pins').innerHTML = specs.map(([k, x, y]) =>
       `<g class="pin" data-k="${k}"><circle class="halo" cx="${x}" cy="${y}" r="9"/><circle class="core" cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y + 3.5}">${k}</text></g>`).join('');
@@ -112,7 +111,7 @@
       </g></svg>`;
     const models = [
       { name: 'Clásica', size: '33 × 42,5 cm', ph: '<img src="assets/tabla-33x42.jpg" alt="Tabla clásica Clean Cook con manija calada">',
-        text: 'Manija calada y logo grabado. La medida para todos los días.', price: '$28.000', old: '$35.000', badge: 'Lanzamiento', featured: true },
+        text: 'Con manija calada para colgarla. La medida para todos los días.', price: '$28.000', old: '$35.000', badge: 'Lanzamiento', featured: true },
       { name: 'XL', size: '50 × 37,5 cm', ph: xlBoard,
         text: 'Para asados, pastas y cortes grandes. Más superficie, mismo acero.' },
       { name: 'Que no se mueve', size: 'Con pestaña de apoyo', ph: '<img src="assets/tabla-borde.jpg" alt="Tabla Clean Cook calzada en el borde de la mesada">',
