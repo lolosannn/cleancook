@@ -105,15 +105,10 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 .chips li{font:600 12px var(--mono);color:#2a3036;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(20,23,27,.15)}
 .engrave{position:absolute;right:max(5vw,18px);bottom:clamp(24px,6vh,64px);width:clamp(84px,11vw,150px);filter:grayscale(1) contrast(1.9) brightness(.85);mix-blend-mode:multiply;opacity:calc(var(--reveal,0) * .25)}
 
-.blade{position:absolute;left:-10vw;right:-10vw;height:48vh;z-index:4;top:0;
-  transform:translateY(calc(var(--edge-px,0px) - 48vh)) rotate(-3deg);transform-origin:50% 100%;pointer-events:none;will-change:transform}
-.plate{position:absolute;inset:0;border-bottom:2px solid #fff;
-  box-shadow:0 3px 0 #7f8995,0 4px 0 #5c656f,0 34px 60px -8px rgba(0,0,0,.8)}
-.plate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.55))}
-.slot{position:absolute;right:16vw;top:16%;width:30px;height:44%;border-radius:15px;background:#121417;
-  box-shadow:inset 0 3px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7)}
-.plate-logo{position:absolute;right:12vw;bottom:14%;width:clamp(60px,7vw,96px);opacity:.28;filter:grayscale(1) contrast(1.9);mix-blend-mode:multiply}
-.debris{position:absolute;left:0;right:0;bottom:-34px;height:40px;opacity:var(--debris,0);
+.blade{position:absolute;left:50%;top:0;width:118vw;z-index:4;pointer-events:none;will-change:transform;
+  transform:translate(-50%,calc(var(--edge-px,0px) - 100%)) rotate(-3deg);transform-origin:50% 100%}
+.plate-img{position:relative;width:100%;height:auto;filter:drop-shadow(0 36px 50px rgba(0,0,0,.75)) drop-shadow(0 3px 0 rgba(255,255,255,.35))}
+.debris{position:absolute;left:3%;right:3%;bottom:-30px;height:40px;opacity:var(--debris,0);
   background:
     radial-gradient(circle at 20% 40%,#4a3423 0 3px,transparent 4px) 0 0/29px 19px,
     radial-gradient(ellipse at 60% 50%,#2c1f14 0 5px,transparent 6px) 0 0/43px 23px,
@@ -274,7 +269,6 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 @media(max-width:860px){
   .two,.blueprint,.guarantee,.proof,.faq-wrap{grid-template-columns:minmax(0,1fr)}
   .photo{max-width:100%}.photo img{aspect-ratio:16/11}
-  .slot{right:14vw}
 }
 @media(max-width:600px){
   .cmp th,.cmp td{padding:13px 4px;font-size:14px}

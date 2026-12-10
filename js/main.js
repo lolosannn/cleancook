@@ -224,8 +224,8 @@
       const vh = innerHeight, b = hero.getBoundingClientRect();
       const p = clamp(-b.top / (b.height - vh));
       const s = clamp((p - .04) / .64);
-      const half = Math.tan(3 * Math.PI / 180) * innerWidth * .6;
-      const edge = s * (vh * 1.48 + half + 40);
+      const half = Math.tan(3 * Math.PI / 180) * blade.offsetWidth / 2;
+      const edge = s * (vh + blade.offsetHeight + half + 40);
       stage.style.setProperty('--p', p);
       blade.style.setProperty('--edge-px', edge + 'px');
       blade.style.setProperty('--debris', Math.min(1, s * 8, (1 - s) * 8));
