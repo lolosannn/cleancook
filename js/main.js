@@ -2,10 +2,9 @@
   /* ===== PRECIOS: cambiarlos acá y se actualizan en toda la web =====
      - Dejar "antes" vacío ('') cuando termine el lanzamiento: desaparece el precio tachado.
      - Dejar "ahora" vacío ('') para mostrar "Precio por WhatsApp". */
-  const PRECIOS = { // clasica = Chica · xl = XL con pestaña · porAlimento = Mediana
+  const PRECIOS = { // clasica = Chica · xl = XL con pestaña
     clasica:     { ahora: '$28.000', antes: '$35.000' },
     xl:          { ahora: '', antes: '' },
-    porAlimento: { ahora: '', antes: '' },
   };
 
   const WA_NUM = '5491169954180';
@@ -136,8 +135,6 @@
     const models = [
       { name: 'Chica', size: '25 × 38 cm', ph: '<img src="assets/tabla-chica.jpg" alt="Tabla chica Clean Cook de acero, con manija calada y el logo grabado">',
         text: 'Con manija calada para colgarla. La medida justa para todos los días. También con sello Sin TACC grabado.', p: PRECIOS.clasica, featured: true },
-      { name: 'Mediana', size: 'Con ícono grabado', ph: '', // foto pendiente
-        text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.', p: PRECIOS.porAlimento },
       { name: 'XL con pestaña', size: '50 × 37,5 cm', ph: '<img src="assets/tabla-xl.jpg" alt="Tabla XL Clean Cook calzada en el borde de la mesada, con morrones y una cebolla encima">',
         text: 'Grande y sin manija. La pestaña se calza en el borde de la mesada: no se mueve mientras cortás. Con o sin sello Sin TACC.', p: PRECIOS.xl },
     ];
