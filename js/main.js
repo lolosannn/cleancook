@@ -196,37 +196,50 @@
 
   /* ---------- Scroll: el brillo limpia la madera ---------- */
   {
-    const hero = $('hero'), clean = $('clean'), shine = $('shine'), nav = $('nav'), waF = $('waFloat');
-    const stage = hero.querySelector('.stage');
+    const hero = $('hero'), clean = $('clean'), mask = $('cleanMask'), shine = $('shine'), nav = $('nav'), waF = $('waFloat');
+    const stage = hero.querySelector('.stage'), woodImg = hero.querySelector('.wood-img'), glint = shine.querySelector('.glint');
+    const lines = clean.querySelectorAll('.zero span'), board = clean.querySelector('.hero-board'), cta = clean.querySelector('.cta-row');
     const sheens = document.querySelectorAll('.sheen');
     const clamp = v => Math.min(1, Math.max(0, v));
-    let ticking = false;
+    const TILT = -3;
+    let ticking = false, W = 0, H = 0, half = 0;
+    const measure = () => {
+      W = stage.clientWidth; H = stage.clientHeight;
+      half = Math.tan(-TILT * Math.PI / 180) * W / 2;
+    };
 
     const frame = () => {
       ticking = false;
-      const vh = innerHeight, b = hero.getBoundingClientRect();
-      const p = clamp(-b.top / (b.height - vh));
+      const b = hero.getBoundingClientRect();
+      const p = clamp(-b.top / (b.height - H));
       const s = clamp((p - .04) / .56);
-      // la línea de luz baja inclinada 3°; arriba de ella ya está el acero
-      const half = Math.tan(3 * Math.PI / 180) * innerWidth / 2;
-      const edge = -half - 30 + s * (vh + 2 * half + 60);
-      stage.style.setProperty('--p', p);
-      shine.style.setProperty('--edge-px', edge + 'px');
-      shine.style.setProperty('--s', s);
+      // la línea de luz baja inclinada; arriba de ella ya está el acero
+      const edge = -half - 30 + s * (H + 2 * half + 60);
+      // todo con transform/opacity directos; el recorte es solo un clip-path (el acero no se redibuja)
+      woodImg.style.transform = `scale(${1.04 + p * .08})`;
+      shine.style.transform = `translateY(${edge}px) rotate(${TILT}deg)`;
+      glint.style.transform = `translateX(${s * W}px)`;
       shine.style.opacity = Math.min(1, s * 12, (1 - s) * 12);
-      clean.style.clipPath = `polygon(0 0,100% 0,100% ${edge - half}px,0 ${edge + half}px)`;
-      clean.style.setProperty('--reveal', clamp((p - .12) / .5));
+      mask.style.clipPath = s >= 1 ? 'none' : `polygon(0 0,100% 0,100% ${edge - half}px,0 ${edge + half}px)`;
+      const r = clamp((p - .12) / .5);
+      lines.forEach((el, i) => {
+        el.style.opacity = clamp([r, r * 1.4 - .2, r * 1.8 - .6][i]);
+        el.style.transform = `translateY(${(1 - r) * 40}px)`;
+      });
+      board.style.transform = `translateY(${(1 - r) * 60}px) rotate(${-7 + r * 3}deg) scale(${.92 + r * .08})`;
+      cta.style.opacity = clamp(r * 2 - 1);
       // el reflejo del acero se desplaza con el scroll
-      const sx = (scrollY / vh) * 18 % 60 - 30;
-      sheens.forEach(el => el.style.setProperty('--sx', sx));
+      const sx = (scrollY / H) * 18 % 60 - 30;
+      sheens.forEach(el => { el.style.transform = `translateX(${sx}%)`; });
       const past = b.bottom < 80;
       nav.classList.toggle('solid', past);
       nav.classList.toggle('on-steel', !past && edge > 90 + half);
       waF.classList.toggle('show', p > .85 || past);
     };
+    measure();
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
+    addEventListener('resize', () => { measure(); onScroll(); });
     frame();
   }
 }
