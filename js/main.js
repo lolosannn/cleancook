@@ -221,6 +221,7 @@
       sheens.forEach(el => el.style.setProperty('--sx', sx));
       const past = b.bottom < 80;
       nav.classList.toggle('solid', past);
+      nav.classList.toggle('on-steel', !past && edge > 90 + half);
       waF.classList.toggle('show', p > .85 || past);
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };

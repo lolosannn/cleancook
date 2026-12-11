@@ -62,6 +62,7 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;
   padding:14px max(5vw,18px);transition:background .35s,border-color .35s,padding .35s;border-bottom:1px solid transparent}
 .nav.solid{background:rgba(10,11,13,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line);padding-block:10px}
+.nav.on-steel:not(.solid) .brand span,.nav.on-steel:not(.solid) .links a:not(.btn){color:#14171b}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{width:40px;height:40px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 .brand span{font-family:var(--display);text-transform:uppercase;font-size:22px;letter-spacing:.04em;transition:color .3s}
@@ -92,32 +93,33 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 .hint span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 
-/* el acero limpio: grafito con luz de estudio y la tabla al frente */
-.clean{z-index:3;clip-path:polygon(0 0,100% 0,100% 0,0 0);display:flex;align-items:center;isolation:isolate;
-  background:
-    radial-gradient(ellipse 48% 58% at 72% 50%,rgba(190,205,222,.22),transparent 70%),
-    linear-gradient(160deg,#171b21,#0b0d10 70%)}
-.clean::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brush-dark) 0 0/900px 450px;opacity:.6}
-.clean-in{position:relative;width:100%;max-width:1480px;margin:0 auto;padding:84px max(5vw,18px) 40px;
+/* el acero limpio: todo el fondo de acero cepillado y la tabla separada con sombra */
+.clean{z-index:3;clip-path:polygon(0 0,100% 0,100% 0,0 0);display:flex;align-items:center;isolation:isolate;color:var(--carbon)}
+.clean>.sheen{z-index:0}
+/* hueco de sombra detrás de la tabla: oscurece el acero para que la tabla se despegue */
+.clean::after{content:"";position:absolute;z-index:0;pointer-events:none;width:58%;height:78%;right:-4%;top:14%;
+  background:radial-gradient(closest-side,rgba(20,24,30,.55),rgba(20,24,30,.22) 55%,transparent);filter:blur(8px)}
+.clean-in{position:relative;z-index:1;width:100%;max-width:1480px;margin:0 auto;padding:84px max(5vw,18px) 40px;
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"txt board" "cta board";
   align-content:center;align-items:center;gap:30px clamp(24px,4vw,64px)}
-.zero{grid-area:txt;align-self:end;font-size:clamp(44px,6.6vw,128px);line-height:.9;color:#f2f5f8}
+.zero{grid-area:txt;align-self:end;font-size:clamp(44px,6.6vw,128px);line-height:.9;color:#121519;
+  text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.15)}
 .zero span{white-space:nowrap}
 .zero span{display:block;opacity:var(--reveal,0);transform:translateY(calc((1 - var(--reveal,0)) * 40px))}
 .zero span:nth-child(2){opacity:clamp(0,calc(var(--reveal,0) * 1.4 - .2),1)}
 .zero span:nth-child(3){opacity:clamp(0,calc(var(--reveal,0) * 1.8 - .6),1)}
-.metal-txt{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))}
 .hero-board{grid-area:board;margin:0;position:relative;
   transform:translateY(calc((1 - var(--reveal,0)) * 60px)) rotate(calc(-7deg + var(--reveal,0) * 3deg)) scale(calc(.92 + var(--reveal,0) * .08))}
-.hero-board::after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:16%;border-radius:50%;z-index:-1;
-  background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(10px)}
-.hero-board img{width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)) drop-shadow(0 2px 0 rgba(255,255,255,.25))}
+.hero-board::after{content:"";position:absolute;left:4%;right:4%;bottom:-8%;height:18%;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(12px)}
+.hero-board img{width:100%;height:auto;
+  filter:drop-shadow(0 0 1px rgba(10,12,15,.9)) drop-shadow(0 2px 0 rgba(30,35,42,.55)) drop-shadow(0 28px 30px rgba(10,12,16,.55)) drop-shadow(0 60px 70px rgba(10,12,16,.45)) contrast(1.06)}
 .cta-row{grid-area:cta;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:10px;
   opacity:clamp(0,calc(var(--reveal,0) * 2 - 1),1)}
 .note{margin:0;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 12px;line-height:1.15}
-.note span{grid-column:1/-1;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--g)}
-.note b{font:400 clamp(34px,3.4vw,46px)/1 var(--display);color:#fff;letter-spacing:.01em}
-.note s{color:var(--steel2);font-size:17px;order:2}
+.note span{grid-column:1/-1;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#2c333b}
+.note b{font:400 clamp(34px,3.4vw,46px)/1 var(--display);color:var(--carbon);letter-spacing:.01em}
+.note s{color:#59626c;font-size:17px;order:2}
 
 /* la línea de luz que barre la madera */
 .shine{position:absolute;left:-10vw;right:-10vw;top:0;height:0;z-index:4;pointer-events:none;will-change:transform;
@@ -135,6 +137,7 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
   .clean-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "board" "cta";gap:22px;padding-top:88px;align-content:center}
   .zero{font-size:min(13.4vw,104px);align-self:auto}
   .hero-board{width:min(86%,460px);justify-self:center}
+  .clean::after{width:100%;height:42%;right:0;top:36%}
 }
 
 /* ticker */
