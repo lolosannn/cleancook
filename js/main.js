@@ -2,7 +2,7 @@
   /* ===== PRECIOS: cambiarlos acá y se actualizan en toda la web =====
      - Dejar "antes" vacío ('') cuando termine el lanzamiento: desaparece el precio tachado.
      - Dejar "ahora" vacío ('') para mostrar "Precio por WhatsApp". */
-  const PRECIOS = {
+  const PRECIOS = { // clasica = Chica · xl = XL con pestaña · porAlimento = Mediana
     clasica:     { ahora: '$28.000', antes: '$35.000' },
     xl:          { ahora: '', antes: '' },
     porAlimento: { ahora: '', antes: '' },
@@ -134,12 +134,12 @@
   /* ---------- Modelos ---------- */
   {
     const models = [
-      { name: 'Clásica', size: '33 × 42,5 cm', ph: '', // foto pendiente: ej. '<img src="assets/clasica.jpg" alt="…">'
+      { name: 'Chica', size: '33 × 42,5 cm', ph: '', // foto pendiente: ej. '<img src="assets/clasica.jpg" alt="…">'
         text: 'Plana, con manija calada para colgarla. La medida para todos los días.', p: PRECIOS.clasica, featured: true },
+      { name: 'Mediana', size: 'Con ícono grabado', ph: '', // foto pendiente
+        text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.', p: PRECIOS.porAlimento },
       { name: 'XL con pestaña', size: '50 × 37,5 cm', ph: '<img src="assets/tabla-xl-pestana.jpg" alt="Tabla XL Clean Cook con la pestaña calzada en el borde de la mesada">',
         text: 'Grande y multiuso. La pestaña se calza en el borde de la mesada: no se mueve mientras cortás.', p: PRECIOS.xl },
-      { name: 'Por alimento', size: 'Con ícono grabado', ph: '', // foto pendiente
-        text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.', p: PRECIOS.porAlimento },
     ];
     $('models').innerHTML = models.map(m => {
       const price = m.p.ahora ? `<b>${m.p.ahora}</b>${m.p.antes ? `<s>${m.p.antes}</s>` : ''}` : '<span>Precio por WhatsApp</span>';
@@ -152,7 +152,7 @@
         </div></article>`;
     }).join('');
 
-    // precio del hero, tomado de la Clásica
+    // precio del hero, tomado de la Chica
     const c = PRECIOS.clasica, hp = $('heroPrice');
     if (!c.ahora) hp.remove();
     else hp.innerHTML = c.antes ? `<span>Precio de lanzamiento</span><s>${c.antes}</s><b>${c.ahora}</b>` : `<span>Desde</span><b>${c.ahora}</b>`;
