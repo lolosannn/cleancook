@@ -134,18 +134,18 @@
   /* ---------- Modelos ---------- */
   {
     const models = [
-      { name: 'Clásica', size: '33 × 42,5 cm', ph: '<img src="assets/tabla-33x42.jpg" alt="Tabla clásica Clean Cook con manija calada">',
+      { name: 'Clásica', size: '33 × 42,5 cm', ph: '', // foto pendiente: ej. '<img src="assets/clasica.jpg" alt="…">'
         text: 'Plana, con manija calada para colgarla. La medida para todos los días.', p: PRECIOS.clasica, featured: true },
       { name: 'XL con pestaña', size: '50 × 37,5 cm', ph: '<img src="assets/tabla-xl-pestana.jpg" alt="Tabla XL Clean Cook con la pestaña calzada en el borde de la mesada">',
         text: 'Grande y multiuso. La pestaña se calza en el borde de la mesada: no se mueve mientras cortás.', p: PRECIOS.xl },
-      { name: 'Por alimento', size: 'Con ícono grabado', ph: '<img src="assets/tabla-por-alimento.jpg" alt="Tabla Clean Cook con los íconos de pan y verduras grabados">',
+      { name: 'Por alimento', size: 'Con ícono grabado', ph: '', // foto pendiente
         text: 'Una tabla para cada uso, con su ícono grabado: pan, verduras y más. Así evitás la contaminación cruzada.', p: PRECIOS.porAlimento },
     ];
     $('models').innerHTML = models.map(m => {
       const price = m.p.ahora ? `<b>${m.p.ahora}</b>${m.p.antes ? `<s>${m.p.antes}</s>` : ''}` : '<span>Precio por WhatsApp</span>';
       if (m.p.antes) m.badge = 'Lanzamiento';
       return `<article class="card rv${m.featured ? ' featured' : ''}">
-        <div class="ph">${m.ph}${m.badge ? `<span class="badge">${m.badge}</span>` : ''}</div>
+        <div class="ph${m.ph ? '' : ' empty'}">${m.ph}${m.badge ? `<span class="badge">${m.badge}</span>` : ''}</div>
         <div class="bd"><h4>${m.name}</h4><span class="size">${m.size}</span><p>${m.text}</p>
           <div class="price">${price}</div>
           <a class="btn${m.featured ? '' : ' btn-ghost'}" href="${wa(`¡Hola Clean Cook! Quiero la tabla ${m.name} (${m.size}).`)}" rel="noopener">Pedir por WhatsApp</a>
