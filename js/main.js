@@ -4,7 +4,7 @@
      - Dejar "ahora" vacío ('') para mostrar "Precio por WhatsApp". */
   const PRECIOS = { // clasica = Chica · xl = XL con pestaña
     clasica:     { ahora: '$28.000', antes: '$35.000' },
-    xl:          { ahora: '', antes: '' },
+    xl:          { ahora: '$35.000', antes: '' },
   };
 
   const WA_NUM = '5491169954180';
