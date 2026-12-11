@@ -348,5 +348,12 @@ h1,h2,.title{font-family:var(--display);font-weight:400;text-transform:uppercase
 @media(max-width:760px){
   .duo .loop-clip{aspect-ratio:auto;overflow:visible;background:none;box-shadow:none;border-radius:0}
   .duo .loop-clip video{aspect-ratio:720/820;height:auto;border-radius:12px;background:#1a1d22;box-shadow:0 0 0 1px var(--line),0 24px 50px -26px #000}
-  .duo .loop-clip figcaption{position:static;display:inline-block;margin-top:10px;padding:5px 11px;font-size:13px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--carbon2);box-shadow:inset 0 0 0 1px var(--line)}
+  /* rótulo como paso numerado: número en mono verde, línea fina y título en Anton */
+  .duo{counter-reset:paso}
+  .duo .loop-clip figcaption,.duo .loop-clip:last-child figcaption{position:static;margin-top:12px;padding:10px 0 0;border-radius:0;
+    background:none;color:var(--steel);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line);
+    font:400 18px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+  .duo .loop-clip figcaption::before{counter-increment:paso;content:"0" counter(paso);display:block;margin-bottom:5px;
+    font:600 11px var(--mono);letter-spacing:.1em;color:var(--g)}
+  .duo .loop-clip:last-child figcaption{border-top-color:rgba(114,211,95,.55)}
 }
