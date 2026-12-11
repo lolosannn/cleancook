@@ -155,7 +155,7 @@
     // precio del hero, tomado de la Clásica
     const c = PRECIOS.clasica, hp = $('heroPrice');
     if (!c.ahora) hp.remove();
-    else hp.innerHTML = c.antes ? `Precio de lanzamiento <s>${c.antes}</s> <b>${c.ahora}</b>` : `Desde <b>${c.ahora}</b>`;
+    else hp.innerHTML = c.antes ? `<span>Precio de lanzamiento</span><s>${c.antes}</s><b>${c.ahora}</b>` : `<span>Desde</span><b>${c.ahora}</b>`;
   }
 
   /* ---------- Preguntas ---------- */
@@ -194,9 +194,9 @@
     document.querySelectorAll('.rv,.bp-fig').forEach(el => io.observe(el));
   }
 
-  /* ---------- Scroll: la guillotina ---------- */
+  /* ---------- Scroll: el brillo limpia la madera ---------- */
   {
-    const hero = $('hero'), clean = $('clean'), blade = $('blade'), nav = $('nav'), waF = $('waFloat');
+    const hero = $('hero'), clean = $('clean'), shine = $('shine'), nav = $('nav'), waF = $('waFloat');
     const stage = hero.querySelector('.stage');
     const sheens = document.querySelectorAll('.sheen');
     const clamp = v => Math.min(1, Math.max(0, v));
@@ -206,20 +206,21 @@
       ticking = false;
       const vh = innerHeight, b = hero.getBoundingClientRect();
       const p = clamp(-b.top / (b.height - vh));
-      const s = clamp((p - .04) / .64);
-      const half = Math.tan(3 * Math.PI / 180) * blade.offsetWidth / 2;
-      const edge = -half - 6 + s * (vh + blade.offsetHeight + 2 * half + 46);
+      const s = clamp((p - .04) / .56);
+      // la línea de luz baja inclinada 3°; arriba de ella ya está el acero
+      const half = Math.tan(3 * Math.PI / 180) * innerWidth / 2;
+      const edge = -half - 30 + s * (vh + 2 * half + 60);
       stage.style.setProperty('--p', p);
-      blade.style.setProperty('--edge-px', edge + 'px');
-      blade.style.setProperty('--debris', Math.min(1, s * 8, (1 - s) * 8));
+      shine.style.setProperty('--edge-px', edge + 'px');
+      shine.style.setProperty('--s', s);
+      shine.style.opacity = Math.min(1, s * 12, (1 - s) * 12);
       clean.style.clipPath = `polygon(0 0,100% 0,100% ${edge - half}px,0 ${edge + half}px)`;
-      clean.style.setProperty('--reveal', clamp((p - .5) / .22));
+      clean.style.setProperty('--reveal', clamp((p - .12) / .5));
       // el reflejo del acero se desplaza con el scroll
       const sx = (scrollY / vh) * 18 % 60 - 30;
       sheens.forEach(el => el.style.setProperty('--sx', sx));
       const past = b.bottom < 80;
       nav.classList.toggle('solid', past);
-      nav.classList.toggle('on-steel', !past && edge > 90 + half);
       waF.classList.toggle('show', p > .85 || past);
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
